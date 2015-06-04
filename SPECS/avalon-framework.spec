@@ -37,7 +37,7 @@
 
 Name:        %{?scl_prefix}%{pkg_name}
 Version:     4.3
-Release:     10.6%{?dist}
+Release:     10.10%{?dist}
 Epoch:       0
 Summary:     Java components interfaces
 License:     ASL 2.0
@@ -53,20 +53,20 @@ Source3:     http://repo1.maven.org/maven2/avalon-framework/%{pkg_name}-impl/%{v
 Patch0:     %{pkg_name}-impl-pom.patch
 Patch1:     %{pkg_name}-xerces.patch
 
-Requires:    %{?scl_prefix}apache-commons-logging
+Requires:    %{?scl_prefix_java_common}apache-commons-logging
 Requires:    %{?scl_prefix}avalon-logkit
-Requires:    %{?scl_prefix}log4j
-Requires:    %{?scl_prefix}xalan-j2
+Requires:    %{?scl_prefix_java_common}log4j
+Requires:    %{?scl_prefix_java_common}xalan-j2
 
-BuildRequires:    %{?scl_prefix}ant
-BuildRequires:	  %{?scl_prefix}ant-junit
-BuildRequires:	  %{?scl_prefix}apache-commons-logging
+BuildRequires:    %{?scl_prefix_java_common}ant
+BuildRequires:	  %{?scl_prefix_java_common}ant-junit
+BuildRequires:	  %{?scl_prefix_java_common}apache-commons-logging
 BuildRequires:    %{?scl_prefix}avalon-logkit
-BuildRequires:    %{?scl_prefix}javapackages-tools
+BuildRequires:    %{?scl_prefix_java_common}javapackages-tools
 # For converting jar into OSGi bundle
 BuildRequires:    %{?scl_prefix}aqute-bnd
-BuildRequires:    %{?scl_prefix}junit
-BuildRequires:	  %{?scl_prefix}log4j
+BuildRequires:    %{?scl_prefix_java_common}junit
+BuildRequires:	  %{?scl_prefix_java_common}log4j
 
 
 BuildArch:    	  noarch
@@ -153,20 +153,29 @@ popd
 %{?scl:EOF}
 
 
-%files
+%files -f .mfiles
 %doc LICENSE.txt NOTICE.txt
-%{_mavenpomdir}/JPP-%{pkg_name}-api.pom
 %{_mavenpomdir}/JPP-%{pkg_name}-impl.pom
-%{_javadir}/%{pkg_name}-api.jar
 %{_javadir}/%{pkg_name}-impl.jar
 %{_javadir}/%{pkg_name}.jar
-%{_mavendepmapfragdir}/%{pkg_name}
 
 %files javadoc
 %doc LICENSE.txt NOTICE.txt
 %{_javadocdir}/%{name}
 
 %changelog
+* Tue Jan 13 2015 Michael Simacek <msimacek@redhat.com> - 0:4.3-10.10
+- Mass rebuild 2015-01-13
+
+* Mon Jan 12 2015 Michal Srb <msrb@redhat.com> - 4.3-10.9
+- Fix BR/R
+
+* Wed Jan 07 2015 Michal Srb <msrb@redhat.com> - 4.3-10.8
+- Migrate to .mfiles
+
+* Tue Jan 06 2015 Michael Simacek <msimacek@redhat.com> - 0:4.3-10.7
+- Mass rebuild 2015-01-06
+
 * Mon May 26 2014 Mikolaj Izdebski <mizdebsk@redhat.com> - 0:4.3-10.6
 - Mass rebuild 2014-05-26
 
